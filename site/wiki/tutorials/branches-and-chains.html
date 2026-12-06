@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; blob: data:; media-src &#39;self&#39; blob: data:; connect-src &#39;self&#39; blob: data:; font-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;none&#39;">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1026" />
+    <link rel="icon" href="data:," />
+    <title>Branches and Chains &ndash; Offtrail Tales Tutorial</title>
+    <style>:root{--night:#0b1026;--panel:color-mix(in srgb, var(--night) 72%, transparent);--parchment:#efe3c8;--parchment-dim:#b9ad94;--accent:#d8a657;--accent-bright:#f2c879;--accent-line:color-mix(in srgb, var(--accent) 50%, transparent);--separator:var(--accent);--serif:"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;--sans:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--mono:ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}*,:before,:after{box-sizing:border-box}html{scroll-padding-top:5rem}@media (width<=599px){html{scroll-padding-top:6.5rem}}body{background:var(--night);color:var(--parchment);font-family:var(--sans);-webkit-text-size-adjust:100%;margin:0;padding:0;font-size:1rem;line-height:1.65}.page{max-width:52rem;margin:0 auto;padding:2rem 1rem 4rem}@media (width>=600px){.page{padding:3rem 2rem 5rem}}nav{z-index:10;background:var(--night);border-bottom:1px solid var(--accent-line);padding:.6rem 1rem;font-size:.85rem;position:sticky;top:0}nav a{color:var(--accent-bright);white-space:nowrap;margin-right:1.2rem;text-decoration:none}nav a:hover{text-decoration:underline}.nav-inner{flex-wrap:wrap;gap:.3rem 0;max-width:52rem;margin:0 auto;display:flex}.nav-sep{border-left:1px solid var(--accent-line);margin-right:1.2rem}h1{font-family:var(--serif);color:var(--accent-bright);margin:0 0 .5rem;font-size:2rem;line-height:1.2}h1+p{margin-top:0}h2{font-family:var(--serif);color:var(--accent-bright);border-top:1px solid var(--accent-line);margin:3rem 0 1rem;padding-top:1rem;font-size:1.5rem}h3{color:var(--accent);margin:2rem 0 .5rem;font-size:1.15rem}p{margin:.8rem 0}a{color:var(--accent-bright)}strong{color:var(--accent)}figure{margin:1.5rem 0;padding:0}figure img{border:1px solid var(--accent-line);border-radius:6px;width:100%;max-width:100%;display:block}figcaption{color:var(--parchment-dim);margin-top:.6rem;font-size:.92rem;line-height:1.55}.step{margin:2.5rem 0}.step-number{font-family:var(--serif);color:var(--accent);margin-bottom:.3rem;font-size:1.1rem;font-weight:700;display:inline-block}.side-by-side{grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;display:grid}.side-by-side img{border:1px solid var(--accent-line);border-radius:6px;width:100%;display:block}@media (width<=599px){.side-by-side{grid-template-columns:1fr}}.top-link{color:var(--parchment-dim);margin-top:1.5rem;font-size:.85rem;text-decoration:none;display:inline-block}.top-link:hover{color:var(--accent-bright)}footer{border-top:1px solid var(--accent-line);color:var(--parchment-dim);margin-top:3rem;padding-top:1.5rem;font-size:.85rem}footer a{color:var(--accent)}</style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <a href="../">Wiki</a>
+        <span class="nav-sep"></span>
+        <a href="#setup">Use case</a>
+        <a href="#chain-test">Chain test</a>
+        <a href="#alternative">Alternatives</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#tree">Tree</a>
+        <span class="nav-sep"></span>
+        <a href="../../">Open Offtrail Tales</a>
+        <a href="../../editor/">Open the Editor</a>
+      </div>
+    </nav>
+
+    <div class="page" id="top">
+      <h1>Branches and Chains</h1>
+      <p style="font-size: 0.92rem; color: var(--parchment-dim)">
+        A step-by-step tutorial on the Branches and Chain tests panes
+        in the Offtrail Tales Editor. Basically, branches are the
+        unique playthroughs by the author in the Preview during a
+        session. A chain is
+        one such trace recorded with all its steps. The software
+        tests whether these are true or become broken as the Ink
+        logic changes. If you fix the
+        first logical issue going from Start, then the next breaking
+        point will be shown.
+      </p>
+      <p style="font-size: 0.92rem; color: var(--parchment-dim)">
+        This tutorial uses the built-in
+        demo story "No Experience Required" which is shipped as a reusable
+        template with the software. Open the Editor, press <strong>New</strong> then <strong>The worked example</strong> and you can open
+        it, modify it or break it, and you can always reload
+        it fresh. The story was written with enough complexity to
+        demonstrate the features, but is simple enough with three acts
+        to stay manageable.
+      </p>
+
+      <h2 id="setup">The typical use case</h2>
+
+      <p>
+        Our aim is to work further from the end of act 1, and we want to be
+        able to hot swap between the two states of the world created by the
+        fork at choice 10 that has two choices that both lead to the
+        next knot. The Preview and Branches pane both start empty.
+        The Chain tests pane is empty too, if the author has not yet
+        saved any chains in the .otproject.
+      </p>
+
+      <figure>
+        <img
+          src="../../assets/01-empty-preview-branches-start-fX2e_QEH.png"
+          alt="The editor's Preview tab showing the title card of No Experience Required, with the Branches pane open and empty."
+        />
+        <figcaption>Figure 1. A fresh Preview.</figcaption>
+      </figure>
+
+      <div class="step">
+        <p>
+          The story map is linear between Start and choice 10. However,
+          because knots have more than one dialogue option, some of them
+          mutually exclusive, there are many unique runs until choice 10
+          in the tree of possibilities.
+        </p>
+        <figure>
+          <img
+            src="../../assets/03-story-map-linear-CYWaUrIk.png"
+            alt="The Story map tab showing a linear sequence of knots from Start through radio, flat, signup, first_session, bus_stop, noor to noor_signs."
+          />
+          <figcaption>Figure 2. The story is linear but choices create branches.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p>
+          <strong>As our example run, the author selects the first
+          dialogue option on each choice until choice 10.</strong> At each fork, you see the
+          alternatives not taken as dimmed with a jagged edge. They can be clicked to
+          grow a different branch.
+          Clicking sparsely will keep the branches focused; restraint
+          during each session keeps the pane useful.
+        </p>
+        <figure>
+          <img
+            src="../../assets/04-ten-choices-take-one-1waDE8Y2.png"
+            alt="The Branches pane showing 10 choices, each with its alternatives. Choice 10 is Take one."
+          />
+          <figcaption id="fig3">Figure 3. An example branch taking the first option in each choice 1-10.</figcaption>
+        </figure>
+        <p>
+          This is the first playthrough in the Preview for this session,
+          so there are no other leaves in the pane. For each choice you
+          see the alternatives not taken, dimmed with a jagged edge. Let us
+          save this unique sequence 1-2-...-9-10 as a chain.
+        </p>
+        <p>
+          Since we started from the template project, the Chain tests pane
+          is empty. Press <strong>Keep this path as a chain test</strong>
+          and name it "act1-first-choice" (the name cannot hold all your
+          choices, so keep it illustrative).
+        </p>
+        <figure>
+          <div class="side-by-side">
+            <img
+              src="../../assets/05-chain-before-save-DGxAIXOE.png"
+              alt="The Chain tests pane with the Keep button, before saving."
+            />
+            <img
+              src="../../assets/05-chain-after-save-BvFV8wsk.png"
+              alt="The Chain tests pane showing act1-first-choice saved, with status Plays as kept."
+            />
+          </div>
+          <figcaption>Figure 4. Our example branch 1-10 saved as a chain.</figcaption>
+        </figure>
+        <p>
+          Once saved, the pane reports <em>Plays as kept.</em> — the
+          chain's logic is still true.
+        </p>
+      </div>
+
+      <h2 id="chain-test">Our first chain test</h2>
+
+      <p>
+        Let us now break the chain logic by rerouting the knot
+        <code>radio</code> to <code>signup</code>, bypassing the knot
+        <code>flat</code>. This basically cuts out the previous steps
+        2-3 from the sequence 1-2-...-9-10, created by always picking
+        the first choice. Because the example is a bypass, the logical sequence
+        of the first choice compacts to 1-...-7-8.
+      </p>
+
+      <div class="step">
+        <p>
+          First, let us look at how the branches pane adapts. Our first
+          run always picking the first option on 1 through 10 is struck
+          through because it is no longer true. The branch shown is cut
+          down to 8 choices from the bypass and is still logically valid.
+          Pressing the struck-through leaf replays its run to its leaf,
+          which has become 8: the bypass made it no longer possible to
+          reach 10, so the tree compacts. The back button still works for
+          the branches that were at 10, now shifted to 8. You can move
+          backwards, and the broken leaves are still shown. Pressing
+          again brings you back to 8. With big logic changes, this
+          quickly becomes difficult to track. See it as a surgical tool.
+        </p>
+        <figure>
+          <img
+            src="../../assets/06-branches-after-reroute-HniUVnk3.png"
+            alt="The Branches pane showing 8 choices after the reroute. Under Other branches, Take one is struck through at 10 choices in."
+          />
+          <figcaption>Figure 5. Our example branch 1-10 bypassed and no longer true.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p>
+          <strong>Second, let us look at how the chains pane adapts.</strong>
+          The saved chain is no longer true: <em>Plays as kept.</em>
+          switches to <em>Stops before its end.</em>
+        </p>
+        <figure>
+          <img
+            src="../../assets/06-chain-stops-before-end-CGnTL1wK.png"
+            alt="The Chain tests pane showing act1-first-choice with status Stops before its end."
+          />
+          <figcaption>Figure 6. Our example chain 1-10 bypassed and no longer true.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p>
+          In contrast to the branches pane, that still showed 1-8,
+          pressing the chain replays its recorded trace from Start and
+          jumps the Preview to the first step that is no longer true.
+          The knot <code>flat</code> held steps 2 and 3, so the chain
+          completes choice 1 and stops there because the choice that
+          made step 2 is gone. The
+          branch is not lost, and can still be reactivated. If pressed,
+          it goes back to show 1-8. The struck-through text under the
+          leaf also reports what the chain test showed: the logic
+          breaks at the dialogue option 2: Read the terms.
+        </p>
+        <figure>
+          <img
+            src="../../assets/07-chain-clicked-broken-Csg7jN3H.png"
+            alt="The Branches pane after clicking the chain. The current path shows only choice 1. Under Other branches, the old 10-choice branch is struck through."
+          />
+          <figcaption>Figure 7. Pressing the broken chain takes the Preview to the step just before the first breaking point.</figcaption>
+        </figure>
+        <p>
+          Pressing the struck-through branch reloads 1-8, the valid
+          portion after the bypass. Pressing the chain name lands you at 1, the exact
+          point where the trace breaks. So the branch shows you where
+          the story still works, and the chain shows you where it
+          stopped working. <strong>Fix the break, and the chain will
+          play further until the next break or all the way
+          through.</strong>
+        </p>
+      </div>
+
+      <p>
+        This concludes our first Chain test example.
+      </p>
+
+      <h2 id="alternative">Authoring the alternatives</h2>
+
+      <p>
+        Let us proceed with our use case and aim to work further from the
+        end of act 1. Our example author wants to hot swap two states of the world
+        at choice 10 in the Preview. The bypass example has been repaired and both branch and chain
+        are valid again, restoring the state shared by figures 3 and 4.
+      </p>
+
+      <div class="step">
+        <p>
+          Back on the Branches tab, clicking "Shake your head" at
+          choice 10, the alternative to "Take one", creates a second
+          branch and our 1-10 first choice is shown as a leaf. The
+          author can click the other leaf at any time to hot swap
+          these two in the Preview. Before this feature, the author
+          always had to replay choices 1-10.
+        </p>
+        <figure>
+          <img
+            src="../../assets/08-alternative-shake-head-C55V3aQ9.png"
+            alt="The Branches pane showing Shake your head as choice 10. Under Other branches, Take one appears as a leaf, 10 choices in."
+          />
+          <figcaption>Figure 8. Second choice branch. Hot swapping two branches created by the choice at 10.</figcaption>
+        </figure>
+        <p>
+          Clicking the "Take one" leaf swaps back. The Preview reloads
+          that branch and "Shake your head" moves to Other branches. This
+          is the hot swap.
+        </p>
+        <figure>
+          <img
+            src="../../assets/09-hot-swap-take-one-BNahxK6l.png"
+            alt="The Branches pane after hot swapping back. Take one is choice 10, Shake your head is now the leaf under Other branches."
+          />
+          <figcaption>Figure 9. First choice branch. Hot swapping two branches created by the choice at 10.</figcaption>
+        </figure>
+      </div>
+
+      <h2 id="workflow">Workflow examples</h2>
+
+      <p>
+        Here are the use cases that drove the development. More may be
+        added based on feedback.
+      </p>
+
+      <ul>
+        <li>You have a long story with a trunk that is mostly stable.
+          You return to authoring and want to start from a late point
+          with a particular run. You saved this as a chain in your
+          previous session.</li>
+        <li>You want to hot swap various nearby choices as you are
+          working on a junction with different dialogue options, or
+          have two competing traces with different states to compare
+          at that junction.</li>
+        <li>You have an extensive existing story with a particular run
+          in mind, say the good path (say, a few minor choices do not
+          matter, but the big good-natured ones do). Because the story
+          is complex, you are worried about editing earlier ink logic.
+          The chain test allows immediate inspection of whether
+          the chain still runs.</li>
+      </ul>
+
+      <p>
+        In conclusion, with the branches and chains feature, it is no
+        longer required to replay a story from the start in the Preview
+        while authoring.
+      </p>
+
+      <h2 id="tree">The tree of possibilities, visualized</h2>
+
+      <p>
+        The v0.9.2 "Tree of runs" button shows a tree of 50 to 200
+        automatic runs. The trunk glows where many runs share the same
+        path, and the branches thin out where the story splits into
+        unique traces. This feature is more an art piece than it is
+        for navigation. It shows the combinatorial rabbit hole.
+      </p>
+
+      <figure>
+        <img
+          src="../../assets/10-tree-of-runs-CHCgEyv7.png"
+          alt="Tree of runs: 200 automatic runs of The Intercept shown as a 3D tree growing from root to leaves."
+        />
+        <figcaption>Figure 10. Tree of The Intercept: 200 runs.</figcaption>
+      </figure>
+
+      <a class="top-link" href="#top">&uarr; Top</a>
+
+      <footer>
+        <p>
+          <a href="../">Offtrail Tales Wiki</a> &middot;
+          <a href="../../">Open Offtrail Tales</a> &middot;
+          <a href="../../editor/">Open the Editor</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
